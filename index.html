@@ -46,6 +46,7 @@
   .about h2{font-size:clamp(38px,6.5vw,72px);line-height:1.02;letter-spacing:-.02em;text-align:center;max-width:14ch;margin:0 auto 52px;font-weight:400}
   .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start}@media(max-width:800px){.about-grid{grid-template-columns:1fr;gap:40px}}
   .about p{color:var(--text-soft);font-size:16px;max-width:58ch;margin:0 0 16px}
+  .about p.lab{margin:38px 0 10px;font:700 12px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
   .chips{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
   .chips li{padding:7px 15px;border:1.5px solid var(--ink);border-radius:999px;font-size:13.5px;color:var(--on-card);background:var(--pink)}
   .chips li:nth-child(4n+2){background:var(--yellow)}.chips li:nth-child(4n+3){background:var(--sky)}.chips li:nth-child(4n){background:var(--lime)}
@@ -72,21 +73,64 @@
   .arrows{display:flex;gap:10px;justify-content:center;margin-top:10px}
   .arrows button{width:48px;height:38px;border:1.5px solid var(--ink);background:var(--surface);border-radius:999px;font-size:18px;cursor:pointer;color:var(--ink)}.arrows button:hover{background:var(--chartreuse);color:var(--on-accent)}
 
-  /* BLOG */
-  .blog{padding:90px 0}.blog h2{font-size:clamp(34px,5vw,56px);text-align:center;letter-spacing:-.02em;font-weight:400}.blog .sub{text-align:center}
-  .posts{display:grid;gap:12px;margin:36px auto 0;max-width:760px}
-  .post{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-radius:18px;text-decoration:none;background:var(--pink);transition:transform .15s}
-  .post:nth-child(2){background:var(--sky)}.post:nth-child(3){background:var(--lime)}.post:hover{transform:translateY(-3px) rotate(-.4deg)}
-  .post b{font:500 20px var(--serif);color:var(--on-card)}.post i{font:normal 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;background:var(--surface);border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;white-space:nowrap}
+  /* PROJECTS + CONTENT */
+  .projects{padding:90px 0}.projects h2{font-size:clamp(34px,5vw,56px);text-align:center;letter-spacing:-.02em;font-weight:400}.projects .sub{text-align:center}
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}@media(max-width:900px){.pgrid{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
+  .pj{display:flex;flex-direction:column;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--surface);transition:transform .18s}.pj:hover{transform:translateY(-4px)}
+  .pj-img{aspect-ratio:4/3;display:grid;place-items:center;border-bottom:1.5px solid var(--ink);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on-card)}
+  .pj:nth-child(1) .pj-img{background:var(--pink)}.pj:nth-child(2) .pj-img{background:var(--yellow)}.pj:nth-child(3) .pj-img{background:var(--sky)}
+  .pj-body{display:flex;flex-direction:column;gap:12px;padding:22px;flex:1}
+  .pj small{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-soft)}
+  .pj h3{font:400 32px/1.05 var(--serif);letter-spacing:-.02em}
+  .pj p{margin:0;font-size:14px;color:var(--text-soft)}.pj p b{font-weight:600;color:var(--chartreuse)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 6px;padding-top:6px}.tags span{font:11px var(--mono);border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px}
+  .pj .pill{align-self:flex-start}
+
+  /* POSTERS: a loose pile of papers, tap to flip */
+  .posters{--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .17 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");padding:90px 0 120px;color:#fff;overflow:hidden;text-align:center;background:radial-gradient(ellipse 70% 55% at 50% 52%,#262628 0%,#141415 55%,#0A0A0A 100%)}
+  .posters h2{font:500 clamp(28px,4vw,44px)/1.2 var(--sans);letter-spacing:-.02em;color:#fff;margin:0 0 14px}
+  .posters h2 em{display:inline-block;margin-left:8px;padding:2px 14px;font:italic 500 1em var(--serif);background:var(--yellow);color:#111;transform:rotate(-1deg)}
+  .phint{margin:0 0 70px;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .deck{position:relative;isolation:isolate;width:min(400px,76vw);aspect-ratio:2/3;margin:0 auto;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+  .deck:focus-visible{outline:2px solid var(--yellow);outline-offset:18px}
+  .bg{position:absolute;pointer-events:none;border-radius:1px 3px 2px 2px;box-shadow:0 1px 1px rgba(0,0,0,.3),0 10px 24px rgba(0,0,0,.55)}
+  .bg::after{content:"";position:absolute;inset:0;background:var(--grain);mix-blend-mode:multiply}
+  .bg1{left:-20%;top:-6%;width:84%;height:78%;background:linear-gradient(120deg,rgba(214,216,220,.7),rgba(165,168,175,.6) 42%,rgba(208,210,215,.65));transform:rotate(-7deg)}
+  .bg2{right:-16%;top:-4%;width:80%;height:90%;background:linear-gradient(160deg,#C9DBF3,#B3CBEA);transform:rotate(5deg)}
+  .bg3{right:-30%;top:10%;width:62%;height:76%;background:linear-gradient(95deg,transparent 0 13%,rgba(200,60,60,.35) 13% calc(13% + 1px),transparent calc(13% + 1px)),repeating-linear-gradient(#F8F1DC 0 23px,#CBD5E8 23px 24px);transform:rotate(7deg);padding:42px 10px 0 52px;text-align:left;font:500 23px/24px 'Caveat',cursive;color:#2A3A63}
+  .bg4{left:-26%;top:30%;width:46%;height:40%;background-color:#F6F0DD;background-image:linear-gradient(rgba(40,60,110,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(40,60,110,.12) 1px,transparent 1px);background-size:14px 14px;transform:rotate(-9deg);padding:16px 12px;text-align:left;font:500 23px/26px 'Caveat',cursive;color:#2A3A63}
+  .bg5{right:-22%;top:0;width:34%;height:44%;background:#FAFAF7;transform:rotate(10deg);padding:14px 10px;text-align:left;font:8.5px/1.7 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#555}
+  .sheet{position:absolute;inset:0;margin:0;padding:9px;background:#FBFBF8;border-radius:2px 3px 2px 4px;box-shadow:0 1px 1px rgba(0,0,0,.3),0 8px 16px rgba(0,0,0,.35),0 22px 40px rgba(0,0,0,.35),inset 0 0 22px rgba(0,0,0,.06);transform-origin:50% 60%;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));transition:transform .7s cubic-bezier(.22,.8,.25,1)}
+  .sheet::before{content:"";position:absolute;z-index:3;top:-13px;left:calc(50% - 38px + var(--tx,0px));width:76px;height:26px;background:rgba(255,224,130,.8);transform:rotate(var(--tr,-3deg));clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}
+  .sheet::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(115deg,rgba(255,255,255,.3),transparent 40%,rgba(0,0,0,.08)),var(--grain)}
+  .sheet .ph{position:relative;width:100%;height:100%;background:linear-gradient(160deg,#E9E9E4,#D2D3CE);display:grid;place-items:center;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#555}
+  figure.sheet:nth-of-type(even) .ph{background:linear-gradient(160deg,#DDE3EC,#C8D0DC)}
+  .sheet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .sheet.fly{transform:translate(112%,-5%) rotate(12deg)!important;transition:transform .5s cubic-bezier(.5,.05,.7,.4)}
+  .pcount{margin:64px 0 0;font:12px var(--mono);letter-spacing:.14em;color:rgba(255,255,255,.75)}
+  @media(prefers-reduced-motion:reduce){.sheet{transition:none!important}}
 
   /* FOOTER */
   footer{position:relative;overflow:hidden;background:var(--deep);color:var(--on-deep);padding:80px 0 34px}
   footer h2{color:var(--on-deep);font-size:clamp(34px,5vw,60px);font-weight:400;letter-spacing:-.02em}
   .talk p{max-width:44ch;color:color-mix(in srgb,var(--on-deep) 75%,transparent);margin:14px 0 0}
-  .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-  .links a{text-decoration:none;border:1.5px solid var(--on-deep);color:var(--on-deep);border-radius:999px;padding:10px 18px;font-size:14px}.links a:hover{background:var(--on-deep);color:var(--deep)}
+  .contact{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}@media(max-width:800px){.contact{grid-template-columns:1fr;gap:36px}}
+  .soc-label{margin:0 0 8px;font:700 12px var(--serif);letter-spacing:.14em;text-transform:uppercase}
+  .talk .soc-label{margin-bottom:14px}
+  .soc{margin-top:30px}.soc+.soc{margin-top:22px}
+  .soc a{font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--on-deep) 55%,transparent)}.soc a:hover{text-decoration-color:var(--on-deep)}
+  .soc i{font-style:normal;margin:0 8px;opacity:.6}
+  .cform{display:grid;gap:16px}
+  .cform label{display:grid;gap:6px;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--on-deep) 75%,transparent)}
+  .cform input,.cform textarea{width:100%;font:400 15px var(--sans);letter-spacing:0;text-transform:none;color:var(--on-deep);background:color-mix(in srgb,var(--on-deep) 8%,transparent);border:1.5px solid color-mix(in srgb,var(--on-deep) 40%,transparent);border-radius:14px;padding:13px 16px}
+  .cform textarea{min-height:140px;resize:vertical}
+  .cform input::placeholder,.cform textarea::placeholder{color:color-mix(in srgb,var(--on-deep) 45%,transparent)}
+  .cform input:focus,.cform textarea:focus{outline:none;border-color:var(--on-deep)}
+  .cform .pill{justify-self:start;cursor:pointer;font-family:var(--sans)}.cform .pill:disabled{opacity:.6;cursor:wait}
+  .cform .hp{position:absolute;left:-9999px;opacity:0}
+  .form-note{margin:0;min-height:1.5em;font-size:14px;color:color-mix(in srgb,var(--on-deep) 85%,transparent)}
   .reels{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:56px 0 34px}@media(max-width:700px){.reels{grid-template-columns:repeat(3,1fr)}}
-  .reel{aspect-ratio:3/4;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:12px;text-decoration:none;color:var(--on-card);font:10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+  .reel{aspect-ratio:9/16;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:12px;text-decoration:none;color:var(--on-card);font:10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em}
   .reel span{width:34px;height:34px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:12px;color:var(--ink)}
   .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}@media(max-width:700px){.cols{grid-template-columns:1fr 1fr}.cols>div:first-child{grid-column:1/-1}}
   .cols h4{font:500 15px var(--sans);margin:0 0 10px}.cols a{display:block;font:12px/2 var(--mono);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:color-mix(in srgb,var(--on-deep) 80%,transparent)}.cols a:hover{text-decoration:underline;color:var(--on-deep)}
@@ -102,8 +146,7 @@
   <div class="wrap">
     <a href="#home" class="brand">Ashley John</a>
     <ul class="navlinks">
-      <li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#blog">Blog</a></li><li><a href="#connect">Connect</a></li>
-      <li class="hide-sm"><a class="pill" href="#connect">Say hi</a></li>
+      <li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#connect">Connect</a></li>
     </ul>
   </div>
 </nav>
@@ -113,73 +156,128 @@
     <h1 class="big">hi. i am ashley.<br>part designer, part developer, <em>all brand.</em></h1>
     <p class="hero-copy">i make the fun stuff real, across entertainment, media, and culture.</p>
     <p class="keys"><b>Brand identities</b><i>|</i><b>Campaigns</b><i>|</i><b>Production</b></p>
-    <div class="ctas"><a href="#work" class="pill dark">See the work</a><a href="#blog" class="pill">Read the blog</a></div>
+    <div class="ctas"><a href="#connect" class="pill dark">Say hi</a><a href="#projects" class="pill">See projects</a></div>
   </div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="mq"><span>Reader by habit</span><span>Artist by instinct</span><span>Maker behind the scenes</span><span>Welcome to my shelf</span><span>Toronto</span><span>Reader by habit</span><span>Artist by instinct</span><span>Maker behind the scenes</span><span>Welcome to my shelf</span><span>Toronto</span></div></div>
 
 <section class="about" id="about">
-  <span class="tile" style="right:8%;top:90px;transform:rotate(8deg)" aria-hidden="true">A</span>
-  <span class="tile" style="right:13%;top:130px;transform:rotate(-6deg)" aria-hidden="true">J</span>
   <div class="wrap">
     <h2>a bit of everything, on purpose.</h2>
     <div class="about-grid">
       <div>
-        <p>I studied IT Innovation &amp; Design at Conestoga College, spent the last two years learning how to keep calm behind a Tim Hortons counter when there are definitely someone screaming at you for their cappuccino , and used up every golden hour making videos for the sake of good lighting to build a reading community online. I'm now settling into Toronto and figuring out how those three things — technical training, service-industry patience, and a genuine love of stories and content — turn into a career.</p>
-        <p>I'm drawn to the parts of media that happen off-camera: the caption that took four drafts, the edit that makes a video actually land, the little UX decision that makes an app feel right. That's the work I want to keep doing.</p>
-        <ul class="chips"><li>Reading &amp; book content</li><li>Writing</li><li>Social media strategy</li><li>Video production</li><li>UX &amp; design</li><li>Marketing</li></ul>
-      </div>
-      <div class="note">
-        <p>"Started this account to talk about books. Ended up learning marketing, editing, and how to actually finish things."</p>
-        <small>— from my Notes app, sometime this year</small>
+        <p>I've always been the person who made the fan page, designed the logo, and built the site for the thing I loved. Now I do it for a living. I'm Ashley, a creative technologist working across brand identities, campaigns, and production for entertainment, media, and culture, where I can build ideas that are bold and make people talk.</p>
+
+        <p class="lab">what do i do now?</p>
+        <p>i run a reading-focused instagram + tiktok account. i plan, shoot and analyze every post, and i also work at tim hortons, where i’ve spent two years watching what makes people stop, laugh or walk away.</p>
+
+        <p class="lab">what is my dream?</p>
+        <p>to work behind the scenes on things people actually talk about - a show, a game, a marketing stunt that lands. I'm most interested in production, brand strategy, and storytelling. I bring that attention to detail to every project, from content strategy to interface design.</p>
+
+        <p class="lab">what have i done?</p>
+        <p>social media and content creation intern @psychthere (india 2023) - rebranded their social presence from the ground up: audience research, new visual system, and a workflow doc that made the team 31% more efficient.</p>
+        <p>founder and designer @thepaperbackcompany (india/canada 2021) - built a bookish brand from scratch: 30+ campaigns, one consistent voice, and a 23% lift in online sales from testing and refining what worked.</p>
+
+        <p class="lab">education</p>
+        <p>advanced diploma in it innovation and design (2026) conestoga college, diploma in web design and animation (2023) g-tec computer education, google ux design, adobe graphic design, advanced microsoft excel</p>
+
+        <p class="lab">say hi</p>
+        <p>If you've got something fun in the works, I'd love to hear about it.</p>
+
+        <ul class="chips"><li>Brand strategy</li><li>Writing</li><li>Social media strategy</li><li>Video production</li><li>UX &amp; design</li><li>Marketing</li></ul>
       </div>
     </div>
   </div>
 </section>
 
-<div class="reading"><div class="rp"><div><small>currently reading</small><b>Add your current book title here</b></div></div></div>
+<section class="projects" id="projects">
+  <div class="wrap">
+    <h2>projects</h2>
+    <p class="sub">A few brand, campaign and interface projects I'm proud of.</p>
+    <!-- EDIT: replace each "add a cover image" box with <img src="your-image.jpg" alt="..."> and point "View project" at your case study -->
+    <div class="pgrid">
+      <article class="pj"><div class="pj-img">add a cover image</div><div class="pj-body"><small>Application Design &amp; Branding · Jul – Aug 2025</small><h3>Verity</h3><p>Campaign assets and UX communication systems built around accessibility and clarity for non-expert audiences. Plus documentation and workflow systems that lifted <b>team output efficiency by 50%.</b></p><div class="tags"><span>UX</span><span>Accessibility</span><span>Branding</span><span>Documentation</span></div><a class="pill" href="#">View project →</a></div></article>
+      <article class="pj"><div class="pj-img">add a cover image</div><div class="pj-body"><small>Brand Identity &amp; Campaign Design · Jul – Aug 2025</small><h3>Sportaneous</h3><p>A complete brand identity system, from logos and color palettes to typography, with marketing collateral across <b>physical and digital touchpoints.</b> Campaign assets designed to be clear for everyone.</p><div class="tags"><span>Logo</span><span>Color</span><span>Typography</span><span>Collateral</span></div><a class="pill" href="#">View project →</a></div></article>
+      <article class="pj"><div class="pj-img">add a cover image</div><div class="pj-body"><small>Brand &amp; Interface Design · May – Jul 2025</small><h3>Matcha Master</h3><p>A custom visual style designed across <b>5+ screens</b> so the look and behavior stayed consistent, then turned into a polished, production-ready interface with filtering and saved preferences.</p><div class="tags"><span>Figma</span><span>Procreate</span><span>Adobe CC</span><span>UI</span></div><a class="pill" href="#">View project →</a></div></article>
+    </div>
+  </div>
+</section>
 
 <section class="work" id="work">
   <div class="wrap">
     <h2>Browse the latest from the shelf</h2>
-    <p class="sub">Writing, content, and design/IT projects. Swipe through, and replace the placeholders with your real pieces and links.</p>
+    <p class="sub">Writing, content, and design/IT projects. Swipe through.</p>
   </div>
-  <div class="rail" id="rail"><article class="wc pk"><small>01 · Writing</small><h3>Essay or article title</h3><p>One line on what it's about and where it was published or posted.</p><em>Replace with a real writing sample</em><a href="#">Read it here →</a></article><article class="wc sk"><small>01 · Writing</small><h3>Second writing sample</h3><p>Could be a book review, a personal essay, or a caption series you're proud of.</p><em>Replace with a real writing sample</em><a href="#">Read it here →</a></article><article class="wc yl"><small>02 · Content &amp; Social</small><h3>Reel or post title</h3><p>What it was for, the hook you used, and how it performed.</p><em>Swap in a screenshot + link</em><a href="#">View post →</a></article><article class="wc lm"><small>02 · Content &amp; Social</small><h3>Behind-the-scenes project</h3><p>A video you helped edit or produce — describe your specific role.</p><em>Swap in a screenshot + link</em><a href="#">Watch it →</a></article><article class="wc pk"><small>03 · Design &amp; IT</small><h3>Capstone or coursework project</h3><p>What the project solved, tools used, and your specific contribution.</p><em>Pull this from your Conestoga coursework</em><a href="#">View project →</a></article><article class="wc sk"><small>03 · Design &amp; IT</small><h3>Second project</h3><p>An app, prototype, or design exercise from your diploma.</p><em>Pull this from your Conestoga coursework</em><a href="#">View project →</a></article></div>
+  <div class="rail" id="rail"><article class="wc pk"><small>01 · Writing</small><h3>how can a person know everything at 18 but nothing at 22?</h3><p>a monologue on being young &amp; confused.</p><em>quiet crash outs at the corner seat of my favorite cafe in waterloo, the city...</em><a href="https://ashleyannajohn07.wordpress.com/2026/11/03/how-can-a-person-know-everything-at-18-but-nothing-at-22/">Read it here →</a></article><article class="wc sk"><small>01 · Writing</small>
+  <h3>Is it ever casual?</h3><p>a review of Normal People by Sally Rooney.</p><em>Normal People is the kind of book that people would hate.</em><a href="https://www.instagram.com/p/C2LvEzALktI/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==">Read it here →</a></article><article class="wc yl"><small>02 · Content &amp; Social</small><h3>Reel or post title</h3><p>What it was for, the hook you used, and how it performed.</p><em>Swap in a screenshot + link</em><a href="#">View post →</a></article><article class="wc lm"><small>02 · Content &amp; Social</small><h3>Behind-the-scenes project</h3><p>A video you helped edit or produce — describe your specific role.</p><em>Swap in a screenshot + link</em><a href="#">Watch it →</a></article><article class="wc pk"><small>03 · Design &amp; IT</small><h3>Capstone or coursework project</h3><p>What the project solved, tools used, and your specific contribution.</p><em>Pull this from your Conestoga coursework</em><a href="#">View project →</a></article><article class="wc sk"><small>03 · Design &amp; IT</small><h3>Second project</h3><p>An app, prototype, or design exercise from your diploma.</p><em>Pull this from your Conestoga coursework</em><a href="#">View project →</a></article></div>
   <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous">←</button><button type="button" data-dir="1" aria-label="Next">→</button></div>
 </section>
 
-<section class="blog" id="blog">
+<section class="posters" id="posters">
   <div class="wrap">
-    <h2>from the margins</h2>
-    <p class="sub">Notes on books, content, and building a life in a new city. Add your posts here as you write them.</p>
-    <div class="posts">
-      <a class="post" href="#"><b>Your first blog post title goes here</b><i>Draft</i></a>
-      <a class="post" href="#"><b>A second post idea, maybe about the move to Toronto</b><i>Draft</i></a>
-      <a class="post" href="#"><b>Something you learned growing an audience to 5k</b><i>Draft</i></a>
+    <h2>poster design <em>is an art.</em></h2>
+    <p class="phint">tap the poster to see the next one</p>
+    <!-- EDIT: save your posters in the pictures folder as poster1.jpg ... poster5.jpg (tall 2:3 posters fit best). To add a sixth, copy one <figure> line and name it poster6.jpg. -->
+    <div class="deck" id="deck" role="button" tabindex="0" aria-label="Poster stack. Press to show the next poster">
+      <div class="bg bg1"></div>
+      <div class="bg bg2"></div>
+      <div class="bg bg3">only designed,<br>never boring.</div>
+      <div class="bg bg4">to: you<br>from: ashley</div>
+      <div class="bg bg5">Receipt No. 001<br>- - - - - - - -<br>5 posters<br>0 regrets<br>thank you</div>
+      <figure class="sheet"><div class="ph">poster 01<img src="pictures/posters/poster1.png" alt="Poster design 1" onerror="this.remove()"></div></figure>
+      <figure class="sheet"><div class="ph">poster 02<img src="pictures/posters/poster2.png" alt="Poster design 2" onerror="this.remove()"></div></figure>
+      <figure class="sheet"><div class="ph">poster 03<img src="pictures/posters/poster3.png" alt="Poster design 3" onerror="this.remove()"></div></figure>
+      <figure class="sheet"><div class="ph">poster 04<img src="pictures/posters/poster4.png" alt="Poster design 4" onerror="this.remove()"></div></figure>
+      <figure class="sheet"><div class="ph">poster 05<img src="pictures/posters/poster5.png" alt="Poster design 5" onerror="this.remove()"></div></figure>
+    </div>
+    <p class="pcount" id="pcount" aria-live="polite">01 / 05</p>
+  </div>
+</section>
+
+<section class="projects" id="content">
+  <div class="wrap">
+    <h2>content</h2>
+    <p class="sub">I do not edit my content. I curate them. Every scene is visualized beforehand - in my head, a storyboard, and my pinterest.</p>
+    <!-- EDIT: point each reel at the real post link, and replace the label with a screenshot if you like -->
+    <div class="reels">
+<a class="reel pk" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" style="background-image:url(pictures/reel\ 1.png);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000;font-size:0"><span>▶</span></a>   
+   <a class="reel sk" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" style="background-image:url(pictures/reel\ 2.png);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000;font-size:0""><span>▶</span></a>
+      <a class="reel yl" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" style="background-image:url(pictures/reel\ 3.png);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000;font-size:0"><span>▶</span></a>
+      <a class="reel lm" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" style="background-image:url(pictures/reel\ 4.png);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000;font-size:0"><span>▶</span></a>
+      <a class="reel pk" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" style="background-image:url(pictures/reel\ 1.png);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000;font-size:0"><span>▶</span></a>
+      <a class="reel sk" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" style="background-image:url(pictures/reel\ 1.png);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000;font-size:0"><span>▶</span></a>
+
     </div>
   </div>
 </section>
+
+
+
+
+
 <div class="marquee" aria-hidden="true"><div class="mq"><span>Open to full-time roles</span><span>Social</span><span>Content</span><span>Marketing</span><span>Always happy to talk books</span><span>Open to full-time roles</span><span>Social</span><span>Content</span><span>Marketing</span><span>Always happy to talk books</span></div></div>
 
 <footer id="connect">
   <div class="wrap">
-    <div class="talk">
-      <h2>let's talk shop.</h2>
-      <p>Open to full-time roles in social, content, or marketing — and always happy to talk books. Reach out any of these ways.</p>
-      <div class="links">
-        <a href="mailto:your.email@example.com">your.email@example.com</a>
-        <a href="https://instagram.com/ashleyjohn" target="_blank" rel="noopener">Instagram — @ashleyjohn</a>
-        <a href="https://tiktok.com/@ashleyjohn" target="_blank" rel="noopener">TikTok — @ashleyjohn</a>
+    <div class="contact">
+      <div class="talk">
+        <p class="soc-label">Contact me</p>
+        <h2>let’s talk shop.</h2>
+        <p>Open to full-time roles in social, content, or marketing, and always happy to talk books. Send me a message, or find me on socials.</p>
+        <!-- EDIT: replace these links with your real profiles -->
+        <div class="soc"><p class="soc-label">Socials</p><a href="https://instagram.com/ashleyjohn" target="_blank" rel="noopener">Instagram</a><i>|</i><a href="https://tiktok.com/@ashleyjohn" target="_blank" rel="noopener">TikTok</a><i>|</i><a href="https://linkedin.com/in/ashleyannajohn" target="_blank" rel="noopener">LinkedIn</a></div>
+        <div class="soc"><p class="soc-label">Email</p><a href="mailto:ashleyannajohn07@gmail.com">ashleyannajohn07@gmail.com</a></div>
       </div>
+      <!-- EDIT: replace YOUR_FORM_ID (both places) with your free Formspree form ID. Until then, the form opens the visitor's email app instead. -->
+      <form class="cform" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" data-endpoint="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required></label>
+        <label>Contact<input type="text" name="contact" placeholder="Email or phone number" autocomplete="email" required></label>
+        <label>Message<textarea name="message" placeholder="Tell me about your project, idea or role" required></textarea></label>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="pill" type="submit">Send message →</button>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
     </div>
-    <!-- EDIT: replace with screenshots of your best reels -->
-    <div class="reels"><a class="reel pk" href="https://instagram.com/ashleyjohn" target="_blank" rel="noopener"><span>▶</span>reel 01</a><a class="reel sk" href="https://instagram.com/ashleyjohn" target="_blank" rel="noopener"><span>▶</span>reel 02</a><a class="reel yl" href="https://instagram.com/ashleyjohn" target="_blank" rel="noopener"><span>▶</span>reel 03</a><a class="reel lm" href="https://instagram.com/ashleyjohn" target="_blank" rel="noopener"><span>▶</span>reel 04</a><a class="reel pk" href="https://instagram.com/ashleyjohn" target="_blank" rel="noopener"><span>▶</span>reel 05</a><a class="reel sk" href="https://instagram.com/ashleyjohn" target="_blank" rel="noopener"><span>▶</span>reel 06</a></div>
-    <div class="cols">
-      <div><p>reader, writer, maker of things.</p></div>
-      <div><h4>Explore</h4><a href="#work">Work</a><a href="#about">About</a><a href="#blog">Blog</a></div>
-      <div><h4>More</h4><a href="mailto:your.email@example.com">Email</a><a href="https://instagram.com/ashleyjohn">Instagram</a><a href="https://tiktok.com/@ashleyjohn">TikTok</a></div>
-    </div>
-    <div class="legal"><span>© 2026 Ashley John · Built in Toronto</span><span>Update the handles and email with your real links</span></div>
   </div>
 </footer>
 
@@ -187,6 +285,44 @@
   document.querySelectorAll('.mq').forEach(t=>{t.innerHTML+=t.innerHTML;});
   const rail=document.getElementById('rail');
   document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:b.dataset.dir*300,behavior:'smooth'})));
+  const contactForm=document.getElementById('contactForm'),formNote=document.getElementById('formNote');
+  contactForm.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const data=new FormData(contactForm);
+    if(data.get('_gotcha')) return;
+    const endpoint=contactForm.dataset.endpoint;
+    if(!endpoint||endpoint.includes('YOUR_FORM_ID')){
+      const body='Name: '+data.get('name')+'\nContact: '+data.get('contact')+'\n\n'+data.get('message');
+      location.href='mailto:ashleyannajohn07@gmail.com?subject='+encodeURIComponent('Message from your portfolio')+'&body='+encodeURIComponent(body);
+      formNote.textContent='Opening your email app…';
+      return;
+    }
+    const btn=contactForm.querySelector('button');btn.disabled=true;formNote.textContent='Sending…';
+    try{
+      const r=await fetch(endpoint,{method:'POST',body:data,headers:{Accept:'application/json'}});
+      if(!r.ok) throw new Error();
+      contactForm.reset();formNote.textContent='Thank you! Your message is on its way, and I’ll get back to you soon.';
+    }catch(err){formNote.textContent='Something went wrong. Please email me directly instead.';}
+    btn.disabled=false;
+  });
+  const deck=document.getElementById('deck'),sheets=[...deck.querySelectorAll('.sheet')],pcount=document.getElementById('pcount');
+  const POS=[[0,0,-.6],[-9,-5,-3],[11,-9,3.5],[-16,-13,-6],[17,-17,6]];
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function jit(s){s._j=[rnd(-5,5),rnd(-4,4),rnd(-1.8,1.8)];s.style.setProperty('--tx',rnd(-24,24)+'px');s.style.setProperty('--tr',rnd(-6,6)+'deg');}
+  sheets.forEach(jit);
+  let order=sheets.map((_,i)=>i),busy=false;
+  function layoutDeck(){
+    order.forEach((si,pos)=>{const s=sheets[si],p=POS[Math.min(pos,POS.length-1)],k=pos?1:.4;
+      s.style.setProperty('--x',(p[0]+s._j[0]*k)+'px');s.style.setProperty('--y',(p[1]+s._j[1]*k)+'px');s.style.setProperty('--r',(p[2]+s._j[2]*k)+'deg');s.style.zIndex=100-pos;});
+    pcount.textContent=String(order[0]+1).padStart(2,'0')+' / '+String(sheets.length).padStart(2,'0');
+  }
+  function nextPoster(){
+    if(busy)return;busy=true;const front=sheets[order[0]];front.classList.add('fly');
+    setTimeout(()=>{order.push(order.shift());jit(front);front.classList.remove('fly');layoutDeck();setTimeout(()=>{busy=false;},500);},480);
+  }
+  deck.addEventListener('click',nextPoster);
+  deck.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nextPoster();}});
+  layoutDeck();
 </script>
 </body>
 </html>
