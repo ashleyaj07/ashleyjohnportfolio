@@ -110,6 +110,42 @@
   .pcount{margin:64px 0 0;font:12px var(--mono);letter-spacing:.14em;color:rgba(255,255,255,.75)}
   @media(prefers-reduced-motion:reduce){.sheet{transition:none!important}}
 
+    /* CONTENT (UGC-style) */
+  .ugc{padding:90px 0 80px;overflow:hidden;background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
+  .ugc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}@media(max-width:860px){.ugc-grid{grid-template-columns:1fr;gap:64px}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--chartreuse)}
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .ugc h2{font:700 clamp(36px,5.2vw,62px)/1.03 var(--sans);letter-spacing:-.04em;margin:18px 0 22px;max-width:12ch;text-align:left}
+  .ugc-copy{max-width:46ch;margin:0;color:var(--text-soft);font-size:16px;line-height:1.7}
+  .utags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .utags span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.1);font:600 12px var(--sans)}
+  .utags span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--chartreuse)}
+  .uctas{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:28px}
+  .ubtn{display:inline-flex;align-items:center;gap:12px;padding:12px 12px 12px 22px;border-radius:999px;background:var(--deep);color:var(--on-deep);font:600 14px var(--sans);text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .15s}
+  .ubtn:hover{transform:translateY(-2px)}
+  .ubtn i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--chartreuse);color:var(--on-accent);font-style:normal;font-size:13px}
+  .ulink{font:600 14px var(--sans);text-decoration:none}.ulink:hover{text-decoration:underline;text-underline-offset:4px}
+  .ustats{display:flex;flex-wrap:wrap;gap:24px 44px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+  .ustats b{display:block;font:700 32px/1 var(--sans);letter-spacing:-.03em}.ustats span{display:block;margin-top:6px;font-size:12px;color:var(--text-soft)}
+  .ustack{position:relative;width:min(290px,62vw);aspect-ratio:9/13;margin:0 auto}
+  .ucard{position:absolute;inset:0;display:block;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#E8E8E4,#CFD0CC);box-shadow:0 22px 40px rgba(0,0,0,.22);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .ucard .ph{position:absolute;inset:0;display:grid;place-items:center;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#777}
+  .ucard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ucard.c1{z-index:3;transform:rotate(-1deg)}
+  .ucard.c2{z-index:2;transform:rotate(-7deg) translate(-17%,2%)}
+  .ucard.c3{z-index:1;transform:rotate(7deg) translate(17%,3%)}
+  .ustack:hover .c1{transform:rotate(0deg) translateY(-6px)}.ustack:hover .c2{transform:rotate(-10deg) translate(-24%,2%)}.ustack:hover .c3{transform:rotate(10deg) translate(24%,3%)}
+  .uplay{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .uplay::before{content:"";position:absolute;left:23px;top:18px;border-left:15px solid #111;border-top:10px solid transparent;border-bottom:10px solid transparent}
+  .utrail{margin-top:76px;text-align:center}
+  .utrail p{margin:0 0 22px;font:700 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--text-soft)}
+  .ufade{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .tr{display:flex;gap:16px;width:max-content;animation:ugcscroll 60s linear infinite}
+  @keyframes ugcscroll{to{transform:translateX(-50%)}}
+  .tr a{position:relative;flex:none;width:96px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#E8E8E4,#CFD0CC);box-shadow:0 6px 14px rgba(0,0,0,.14);transition:transform .2s}
+  .tr a:hover{transform:translateY(-4px)}.tr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  @media(prefers-reduced-motion:reduce){.tr{animation:none}.ucard{transition:none}}
+  
     /* PLAY */
   .play{padding:90px 0;background:var(--paper)}
   .play h2{font-size:clamp(34px,5vw,56px);text-align:center;letter-spacing:-.02em;font-weight:400}.play .sub{text-align:center}
@@ -268,19 +304,31 @@
   </div>
 </section>
 
-<section class="projects" id="content">
+<section class="ugc" id="content">
   <div class="wrap">
-    <h2>content</h2>
-    <p class="sub">I do not edit my content. I curate them. Every scene is visualized beforehand - in my head, a storyboard, and my pinterest.</p>
-    <!-- EDIT: point each reel at the real post link, and replace the label with a screenshot if you like -->
-    <div class="reels">
-<a class="reel pk" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" style="background-image:url(pictures/reels/reel\ 1.png);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000;font-size:0"><span>▶</span></a>   
-   <a class="reel sk" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" style="background-image:url(pictures/reels/reel\ 2.png);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000;font-size:0""><span>▶</span></a>
-      <a class="reel yl" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" style="background-image:url(pictures/reels/reel\ 3.png);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000;font-size:0"><span>▶</span></a>
-      <a class="reel lm" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" style="background-image:url(pictures/reels/reel\ 4.png);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000;font-size:0"><span>▶</span></a>
-      <a class="reel pk" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" style="background-image:url(pictures/reels/reel\ 1.png);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000;font-size:0"><span>▶</span></a>
-      <a class="reel sk" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" style="background-image:url(pictures/reels/reel\ 1.png);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000;font-size:0"><span>▶</span></a>
-
+    <div class="ugc-grid">
+      <div class="ugc-text">
+        <span class="eyebrow">Content creator &amp; brand strategist</span>
+        <h2>Content people stop scrolling for.</h2>
+        <p class="ugc-copy">I run a reading-focused Instagram and TikTok account where I plan, shoot, and analyze every post. I don’t edit my content, I curate it: every scene is visualized beforehand in my head, a storyboard, and my pinterest.</p>
+        <div class="utags"><span>Short-form video</span><span>Storyboarding</span><span>Social strategy</span></div>
+        <div class="uctas"><a class="ubtn" href="#connect">Work with me <i aria-hidden="true">↗</i></a><a class="ulink" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener">See my reels</a></div>
+        <div class="ustats"><div><b>23%+</b><span>lift in online sales</span></div><div><b>30+</b><span>campaigns led</span></div><div><b>31%</b><span>faster team workflow</span></div></div>
+      </div>
+      <div class="ustack">
+        <span class="ucard c3" aria-hidden="true"><span class="ph">reel 03</span><img src="pictures/reels/reel%203.png" alt="" onerror="this.remove()"></span>
+        <span class="ucard c2" aria-hidden="true"><span class="ph">reel 02</span><img src="pictures/reels/reel%202.png" alt="" onerror="this.remove()"></span>
+        <a class="ucard c1" href="https://instagram.com/whatsinashleyskindle" target="_blank" rel="noopener" aria-label="Watch my reels on Instagram"><span class="ph">reel 01</span><img src="pictures/reels/reel%201.png" alt="" onerror="this.remove()"><span class="uplay" aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <div class="utrail">
+      <p>reels i’ve made</p>
+      <div class="ufade" aria-hidden="true"><div class="tr">
+        <a href="https://instagram.com/whatsinashleyskindle" tabindex="-1" target="_blank" rel="noopener"><img src="pictures/reels/reel%201.png" alt="" onerror="this.remove()"></a>
+        <a href="https://instagram.com/whatsinashleyskindle" tabindex="-1" target="_blank" rel="noopener"><img src="pictures/reels/reel%202.png" alt="" onerror="this.remove()"></a>
+        <a href="https://instagram.com/whatsinashleyskindle" tabindex="-1" target="_blank" rel="noopener"><img src="pictures/reels/reel%203.png" alt="" onerror="this.remove()"></a>
+        <a href="https://instagram.com/whatsinashleyskindle" tabindex="-1" target="_blank" rel="noopener"><img src="pictures/reels/reel%204.png" alt="" onerror="this.remove()"></a>
+      </div></div>
     </div>
   </div>
 </section>
@@ -351,6 +399,7 @@
 </footer>
 
 <script>
+    document.querySelectorAll('.tr').forEach(t=>{t.innerHTML=t.innerHTML.repeat(8);});
   document.querySelectorAll('.mq').forEach(t=>{t.innerHTML+=t.innerHTML;});
   const rail=document.getElementById('rail');
   document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:b.dataset.dir*300,behavior:'smooth'})));
