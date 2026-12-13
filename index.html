@@ -27,7 +27,6 @@
   @media(max-width:640px){.navlinks{gap:14px}.navlinks .hide-sm{display:none}}
 
   /* HERO */
-  /* HERO */
 .hero{--h-bg:#FDFAF4;--h-ink:#1E2C78;--h-accent:#D8574B;display:grid;place-items:center;min-height:calc(100svh - 64px);padding:72px 20px 88px;background:var(--h-bg);text-align:center}
 .hero-in{max-width:980px}
 .sig{margin:0 0 56px;font:600 28px/1 'Caveat',cursive;color:var(--h-accent);transform:rotate(-3deg)}
@@ -40,16 +39,15 @@
   @keyframes scroll{to{transform:translateX(-50%)}}
 
   /* ABOUT */
-  .about{position:relative;padding:90px 0 70px}
-  .about h2{font-size:clamp(38px,6.5vw,72px);line-height:1.02;letter-spacing:-.02em;text-align:center;max-width:14ch;margin:0 auto 52px;font-weight:400}
-  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start}@media(max-width:800px){.about-grid{grid-template-columns:1fr;gap:40px}}
-  .about p{color:var(--text-soft);font-size:16px;max-width:58ch;margin:0 0 16px}
-  .about p.lab{margin:38px 0 10px;font:700 12px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-  .chips{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
-  .chips li{padding:7px 15px;border:1.5px solid var(--ink);border-radius:999px;font-size:13.5px;color:var(--on-card);background:var(--pink)}
-  .chips li:nth-child(4n+2){background:var(--yellow)}.chips li:nth-child(4n+3){background:var(--sky)}.chips li:nth-child(4n){background:var(--lime)}
-  /* ACCORDION */
-.acc{margin:38px 0 0;border-top:1px solid var(--ink)}
+.about{position:relative;padding:90px 0 80px}
+.about h2{font-size:clamp(38px,6.5vw,72px);line-height:1.02;letter-spacing:-.02em;text-align:center;max-width:14ch;margin:0 auto 52px;font-weight:400}
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr;gap:40px}}
+.about p{color:var(--text-soft);font-size:16px;max-width:58ch;margin:0 0 16px}
+
+/* ABOUT: collapsibles */
+.acc{border-top:1px solid var(--ink)}
+.about-grid .acc{margin:6px 0 0}
 .acc details{border-bottom:1px solid var(--ink)}
 .acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 4px;font:italic 400 21px var(--serif);color:var(--ink);transition:color .15s}
 .acc summary::-webkit-details-marker{display:none}
@@ -59,17 +57,8 @@
 .acc details[open] summary{font:700 17px var(--sans);font-style:normal;letter-spacing:-.01em}
 .acc details[open] summary::after{content:"→"}
 .acc .acc-body{padding:2px 4px 22px}
-.acc .acc-body p{margin:0 0 14px}
-.acc .acc-body p:last-child{margin-bottom:0}
-  .note{position:relative;background:var(--yellow);padding:34px 26px 26px;transform:rotate(2deg);box-shadow:6px 8px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
-  .note::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:var(--pink);opacity:.9;transform:rotate(-3deg)}
-  .note p{font:italic 500 19px/1.4 var(--serif);color:var(--on-card);margin:0 0 14px}.note small{font:12px var(--mono);color:var(--on-card);opacity:.75}
-  .tile{position:absolute;width:44px;height:44px;display:grid;place-items:center;background:var(--chartreuse);border:1.5px solid var(--ink);border-radius:6px;font:700 22px var(--sans);color:var(--on-accent);box-shadow:2px 2px 0 var(--ink)}
-  @media(max-width:800px){.tile{display:none}}
-  .reading{padding:0 20px 80px}
-  .rp{display:flex;align-items:center;gap:16px;max-width:520px;margin:0 auto;justify-content:center;text-align:center;background:var(--chartreuse);color:var(--on-accent);border:1.5px solid var(--ink);border-radius:999px;padding:14px 28px;box-shadow:0 5px 0 var(--ink)}
-  .rp small{display:block;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}.rp b{font:500 18px var(--serif);color:var(--on-accent)}
-
+.acc .acc-body p{font-size:15px;margin:0 0 14px}
+.acc .acc-body p:last-child{margin:0}
   /* WORK */
   .work{padding:80px 0 70px;text-align:center;background-color:var(--paper);background-image:linear-gradient(color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px);background-size:28px 28px;border-top:1.5px solid var(--line)}
   .work h2{font:700 clamp(24px,3.4vw,34px)/1.15 var(--sans);letter-spacing:-.02em}
@@ -245,33 +234,23 @@
     <h2>about me.</h2>
     <div class="about-grid">
       <div>
-        <p>I've always been the person who made the fan page, designed the logo, and built the site for the thing I loved. Now I do it for a living. I'm Ashley, a creative technologist working across brand identities, campaigns, and production for entertainment, media, and culture, where I can build ideas that make people talk and connect.</p>
-
-        <p class="lab">what do i do now?</p>
-        <p>i run a reading-focused instagram + tiktok account. i plan, shoot and analyze every post, and i also work at tim hortons, where i’ve spent two years people-watching.</p>
-
-        <p class="lab">what is my dream?</p>
-        <p>to work behind the scenes on things people actually talk about - a show, a game, a marketing stunt that lands. I'm most interested in production, brand strategy, and storytelling. I bring that attention to detail to every project, from content strategy to interface design.</p>
-
-       <div class="acc">
-  <details name="about-acc" open>
-    <summary>what have i done?</summary>
-    <div class="acc-body">
-      <p>social media and content creation intern @psychthere (india 2023) - rebranded their social presence from the ground up: audience research, new visual system, and a workflow doc that made the team 31% more efficient.</p>
-      <p>founder and designer @thepaperbackcompany (india/canada 2021) - built a bookish brand from scratch: 30+ campaigns, one consistent voice, and a 23% lift in online sales from testing and refining what worked.</p>
-    </div>
-  </details>
-  <details name="about-acc">
-    <summary>education</summary>
-    <div class="acc-body">
-      <p>advanced diploma in it innovation and design (2026) conestoga college, diploma in web design and animation (2023) g-tec computer education, google ux design, adobe graphic design, advanced microsoft excel</p>
-    </div>
-  </details>
-</div>
-        <p class="lab">say hi</p>
-        <p>If you've got something fun in the works, I'd love to hear about it.</p>
-
-        <ul class="chips"><li>Brand strategy</li><li>Writing</li><li>Social media strategy</li><li>Video production</li><li>UX &amp; design</li><li>Marketing</li></ul>
+        <p>I’ve always been the person who made the fan page, designed the logo, and built the site for the thing I loved. Now I do it for a living. I’m Ashley, a creative technologist working across brand identities, campaigns, and production for entertainment, media, and culture, where I can build ideas that make people talk and connect.</p>
+        <p>My dream is to work behind the scenes on things people actually talk about - a show, a game, a marketing stunt that lands. I’m most interested in production, brand strategy, and storytelling. I bring that attention to detail to every project, from content strategy to interface design. If you’ve got something fun in the works, I’d love to hear about it.</p>
+      </div>
+      <div class="acc">
+        <details name="about-acc" open>
+          <summary>experience</summary>
+          <div class="acc-body">
+            <p>social media and content creation intern @psychthere (india 2023) - rebranded their social presence from the ground up: audience research, new visual system, and a workflow doc that made the team 31% more efficient.</p>
+            <p>founder and designer @thepaperbackcompany (india/canada 2021) - built a bookish brand from scratch: 30+ campaigns, one consistent voice, and a 23% lift in online sales from testing and refining what worked.</p>
+          </div>
+        </details>
+        <details name="about-acc">
+          <summary>education</summary>
+          <div class="acc-body">
+            <p>advanced diploma in it innovation and design (2026) conestoga college, diploma in web design and animation (2023) g-tec computer education, google ux design, adobe graphic design, advanced microsoft excel</p>
+          </div>
+        </details>
       </div>
     </div>
   </div>
