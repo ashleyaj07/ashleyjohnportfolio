@@ -6,7 +6,7 @@
 <title>Ashley John — Creative Technologist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{--paper:#FFFFFF;--ink:#0B0B0B;--chartreuse:#0F4A36;--pink:#F1F1F1;--yellow:#E5E5E5;--sky:#D8D8D8;--lime:#C9C9C9;--cream:var(--paper);--deep:#0B0B0B;--surface:#fff;--on-deep:#fff;--on-accent:#fff;--on-card:var(--ink);--text:var(--ink);--ink-soft:color-mix(in srgb,var(--ink) 85%,var(--paper));--text-soft:color-mix(in srgb,var(--ink) 70%,var(--paper));--line:color-mix(in srgb,var(--ink) 16%,transparent);--serif:'Fraunces',serif;--sans:'Inter',sans-serif;--mono:'DM Mono',monospace;--script:'Mrs Saint Delafield',cursive}
   *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -27,14 +27,12 @@
   @media(max-width:640px){.navlinks{gap:14px}.navlinks .hide-sm{display:none}}
 
   /* HERO */
-  .hero{position:relative;overflow:hidden;padding:88px 0 96px;text-align:center;background:var(--paper)}
-  .big{font:400 clamp(40px,6.6vw,86px)/1.04 'Instrument Serif',Georgia,serif;letter-spacing:-.025em;color:var(--ink);margin:0 auto;max-width:22ch;text-wrap:balance}
-  .big em{font-style:italic;color:var(--chartreuse)}
-  .hero-copy{margin:30px auto 0;font:500 15px/1.55 var(--sans);color:var(--ink)}
-  @media(min-width:640px){.hero-copy{white-space:nowrap}}
-  .keys{margin:16px 0 0;font:11.5px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase}.keys b{font-weight:400}.keys i{font-style:normal;margin:0 12px;opacity:.45}
-  .hero-in{position:relative;max-width:980px;margin:0 auto;padding:0 20px}
-  .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  /* HERO */
+.hero{--h-bg:#FDFAF4;--h-ink:#1E2C78;--h-accent:#D8574B;display:grid;place-items:center;min-height:calc(100svh - 64px);padding:72px 20px 88px;background:var(--h-bg);text-align:center}
+.hero-in{max-width:980px}
+.sig{margin:0 0 56px;font:600 28px/1 'Caveat',cursive;color:var(--h-accent);transform:rotate(-3deg)}
+.big{margin:0 auto;max-width:17ch;font:400 clamp(36px,6vw,76px)/1.12 'Instrument Serif',Georgia,serif;letter-spacing:-.02em;color:var(--h-ink);text-wrap:balance}
+@media(max-width:640px){.sig{margin-bottom:40px}}
 
   /* TICKERS */
   .marquee{background:var(--chartreuse);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);overflow:hidden;white-space:nowrap;padding:12px 0;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--on-accent)}
@@ -50,6 +48,19 @@
   .chips{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
   .chips li{padding:7px 15px;border:1.5px solid var(--ink);border-radius:999px;font-size:13.5px;color:var(--on-card);background:var(--pink)}
   .chips li:nth-child(4n+2){background:var(--yellow)}.chips li:nth-child(4n+3){background:var(--sky)}.chips li:nth-child(4n){background:var(--lime)}
+  /* ACCORDION */
+.acc{margin:38px 0 0;border-top:1px solid var(--ink)}
+.acc details{border-bottom:1px solid var(--ink)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 4px;font:italic 400 21px var(--serif);color:var(--ink);transition:color .15s}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font:400 18px var(--mono);flex:none}
+.acc summary:hover{color:var(--chartreuse)}
+.acc summary:focus-visible{outline:2px solid var(--chartreuse);outline-offset:2px}
+.acc details[open] summary{font:700 17px var(--sans);font-style:normal;letter-spacing:-.01em}
+.acc details[open] summary::after{content:"→"}
+.acc .acc-body{padding:2px 4px 22px}
+.acc .acc-body p{margin:0 0 14px}
+.acc .acc-body p:last-child{margin-bottom:0}
   .note{position:relative;background:var(--yellow);padding:34px 26px 26px;transform:rotate(2deg);box-shadow:6px 8px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
   .note::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:var(--pink);opacity:.9;transform:rotate(-3deg)}
   .note p{font:italic 500 19px/1.4 var(--serif);color:var(--on-card);margin:0 0 14px}.note small{font:12px var(--mono);color:var(--on-card);opacity:.75}
@@ -223,10 +234,8 @@
 
 <section class="hero" id="home">
   <div class="hero-in">
-    <h1 class="big">hi. i am ashley.<br>part designer, part developer, <em>all brand.</em></h1>
-    <p class="hero-copy">i make the fun stuff real, across entertainment, media, and culture.</p>
-    <p class="keys"><b>Brand identities</b><i>|</i><b>Campaigns</b><i>|</i><b>Production</b></p>
-    <div class="ctas"><a href="#connect" class="pill dark">Say hi</a><a href="#projects" class="pill">See projects</a></div>
+    <p class="sig">ashley john</p>
+    <h1 class="big">a south indian creative, based in toronto, part designer – part developer, loves matcha and books</h1>
   </div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="mq"><span>Creative Technologist</span><span>Brand Strategist</span><span>Software Developer</span><span>Content Creator</span><span>Creative Technologist</span><span>Brand Strategist</span><span>Software Developer</span><span>Content Creator</span></div></div>
@@ -244,13 +253,21 @@
         <p class="lab">what is my dream?</p>
         <p>to work behind the scenes on things people actually talk about - a show, a game, a marketing stunt that lands. I'm most interested in production, brand strategy, and storytelling. I bring that attention to detail to every project, from content strategy to interface design.</p>
 
-        <p class="lab">what have i done?</p>
-        <p>social media and content creation intern @psychthere (india 2023) - rebranded their social presence from the ground up: audience research, new visual system, and a workflow doc that made the team 31% more efficient.</p>
-        <p>founder and designer @thepaperbackcompany (india/canada 2021) - built a bookish brand from scratch: 30+ campaigns, one consistent voice, and a 23% lift in online sales from testing and refining what worked.</p>
-
-        <p class="lab">education</p>
-        <p>advanced diploma in it innovation and design (2026) conestoga college, diploma in web design and animation (2023) g-tec computer education, google ux design, adobe graphic design, advanced microsoft excel</p>
-
+       <div class="acc">
+  <details name="about-acc" open>
+    <summary>what have i done?</summary>
+    <div class="acc-body">
+      <p>social media and content creation intern @psychthere (india 2023) - rebranded their social presence from the ground up: audience research, new visual system, and a workflow doc that made the team 31% more efficient.</p>
+      <p>founder and designer @thepaperbackcompany (india/canada 2021) - built a bookish brand from scratch: 30+ campaigns, one consistent voice, and a 23% lift in online sales from testing and refining what worked.</p>
+    </div>
+  </details>
+  <details name="about-acc">
+    <summary>education</summary>
+    <div class="acc-body">
+      <p>advanced diploma in it innovation and design (2026) conestoga college, diploma in web design and animation (2023) g-tec computer education, google ux design, adobe graphic design, advanced microsoft excel</p>
+    </div>
+  </details>
+</div>
         <p class="lab">say hi</p>
         <p>If you've got something fun in the works, I'd love to hear about it.</p>
 
